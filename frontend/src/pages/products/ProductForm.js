@@ -31,6 +31,7 @@ const [imageUploading, setImageUploading] = useState(false);
     marketplace: [],
     condition: 'new',
   });
+
   // eslint-disable-next-line
   useEffect(() => {
     if (isEditing) fetchProduct();
@@ -137,8 +138,7 @@ const handlePublish = async () => {
   setPublishing(true);
   setError(null);
   try {
-    // Sauvegarde d'abord
-    /* eslint-disable no-unused-vars */
+    // Sauvegarde d'abord le produit
     let productId = id;
     if (!isEditing) {
       const response = await api.post('/api/products', formData);
@@ -147,16 +147,34 @@ const handlePublish = async () => {
       await api.put(`/api/products/${id}`, formData);
     }
 
-    // Simulation publication sur marketplace
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    
+    // Publication selon la plateforme choisie
+    let publishResult;
+
+    if (formData.marketplace === 'Etsy') {
+      publishResult = await api.post('/api/etsy/publish', { productId });
+    } else if (formData.marketplace === 'eBay') {
+      publishResult = await api.post('/api/ebay/publish', { productId });
+    } else {
+      // Simulation pour autres plateformes
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      publishResult = {
+        data: {
+          success: true,
+          message: `Produit publié sur ${formData.marketplace} !`,
+          simulated: true,
+        }
+      };
+    }
     setPublishSuccess(
-      `✓ Produit publié avec succès sur ${formData.marketplace} !`
+      publishResult.data.undefined
+        ? `✓ ${publishResult.data.message}`
+        : `✓ Produit publié avec succès sur ${formData.marketplace} !`
     );
 
-    setTimeout(() => navigate('/products'), 2000);
+    setTimeout(() => navigate('/products'), 2500);
+
   } catch (err) {
-    setError('Erreur lors de la publication');
+    setError('Erreur lors de la publication — vérifiez la connexion API');
   } finally {
     setPublishing(false);
   }
@@ -386,7 +404,7 @@ const handlePublish = async () => {
                   stroke="currentColor" strokeWidth="2">
                     <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
                   </svg>
-                  {aiLoading ? 'Optimisation...' : '✨ Optimiser par IA'}
+                  {aiLoading ? 'Optimisation...' : 'Optimiser par IA'}
                   </button>
                 </div>
                 <textarea
@@ -451,7 +469,7 @@ const handlePublish = async () => {
               <div className="flex gap-3">
                 {[
                   { value: 'new', label: 'Neuf' },
-                  { value: 'like_new', label: 'Comme neuf' },
+                  { value: 'like_new', label: 'Occassion' },
                   { value: 'good', label: 'Bon état' },
                   { value: 'fair', label: 'État correct' },
                 ].map((cond) => (
@@ -491,7 +509,7 @@ const handlePublish = async () => {
                 onChange={handleChange}
                 className={inputClass}
         >
-                <option value="">Sélectionner la plateforme...</option>
+                <option value="">Sélectionner...</option>
                 {PLATFORMS.map((p) => (
                     <option key={p} value={p}>{p}</option>
                ))}

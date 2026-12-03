@@ -1,9 +1,9 @@
-import express from "express";
-import { authMiddleware } from "../middleware/authMiddleware.js";
-import { publishProductToEbay } from "../controllers/ebayController.js";
+import express from 'express';
+import { authMiddleware } from '../middleware/authMiddleware.js';
+import { publishProduct } from '../controllers/ebayController.js';
 
 const router = express.Router();
 
-router.post("/:id/publish", authMiddleware, publishProductToEbay);
+router.post('/publish', authMiddleware, publishProduct);
 
 export default router;

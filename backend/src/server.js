@@ -3,13 +3,14 @@ import dotenv from "dotenv";
 import mongoose from "mongoose";
 import authRoutes from "./routes/auth.js";
 import productRoutes from "./routes/products.js";
-import ebayRoutes from "./routes/ebay.js";
 import marketplaceRoutes from "./routes/marketplaces.js";
 import aiRoutes from "./routes/ai.js";
 import uploadRoutes from "./routes/upload.js";
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import etsyRoutes from './routes/etsy.js';
+import ebayRoutes from './routes/ebay.js';
 
 dotenv.config();
 const app = express();
@@ -28,6 +29,7 @@ app.use("/api/ebay", ebayRoutes);
 app.use("/api/marketplaces", marketplaceRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use('/api/etsy', etsyRoutes);
 
 
 app.get("/", (req, res) => {

@@ -1,4 +1,8 @@
 import Product from "../models/Product.js";
+import User from '../models/user.js';
+import { sendOutOfStockEmail, sendLowStockEmail } from '../services/emailService.js';
+import { updateEtsyStock, deleteEtsyListing } from '../services/etsyService.js';
+import { updateEbayStock, deleteEbayListing } from '../services/ebayService.js';
 
 // Ajouter un produit
 export const createProduct = async (req, res) => {
@@ -69,8 +73,33 @@ export const updateProduct = async (req, res) => {
       }
     }
 
+    // Synchronisation du stock avec Etsy
+    if (updated && updated.etsyListingId && req.body.quantity !== undefined) {
+      if (updated.quantity >= 1) {
+        try {
+          await updateEtsyStock(updated.etsyListingId, updated.quantity);
+          console.log('Synchro Etsy | etsyListingId:', updated?.etsyListingId, '| quantité:', updated?.quantity);
+          console.log(`Stock Etsy synchronisé : ${updated.title} → ${updated.quantity}`);
+        } catch (err) {
+          console.error('Synchro Etsy échouée:', err.message);
+        }
+      } else {
+        console.log(`Quantité 0 pour ${updated.title} : non envoyée à Etsy`);
+      }
+    }
+        // Synchronisation du stock avec eBay
+    if (updated && updated.ebayOfferId && req.body.quantity !== undefined) {
+      try {
+        await updateEbayStock(String(updated._id), updated.ebayOfferId, updated.quantity);
+        console.log(`Stock eBay synchronisé : ${updated.title} → ${updated.quantity}`);
+      } catch (err) {
+        console.error('Synchro eBay échouée:', err.message);
+      }
+    }
+
     res.json(updated);
   } catch (err) {
+    console.error('Erreur updateProduct:', err);
     res.status(500).json({ message: 'Erreur serveur', error: err.message });
   }
 };
@@ -78,9 +107,37 @@ export const updateProduct = async (req, res) => {
 // Supprimer un produit
 export const deleteProduct = async (req, res) => {
   try {
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ message: 'Produit introuvable' });
+    }
+
+    console.log('Suppression | ebayOfferId:', product.ebayOfferId, '| etsyListingId:', product.etsyListingId, '| marketplace:', product.marketplace);
+
+    // Suppression de l'annonce Etsy liée, si elle existe
+    if (product.etsyListingId) {
+      try {
+        await deleteEtsyListing(product.etsyListingId);
+        console.log(`Annonce Etsy supprimée : ${product.title}`);
+      } catch (err) {
+        console.error('Suppression Etsy échouée:', err.message);
+      }
+    }
+
+    // Suppression de l'annonce eBay liée, si elle existe
+    if (product.ebayOfferId) {
+      try {
+        await deleteEbayListing(String(product._id), product.ebayOfferId);
+        console.log(`Annonce eBay supprimée : ${product.title}`);
+      } catch (err) {
+        console.error('Suppression eBay échouée:', err.message);
+      }
+    }
+
     await Product.findByIdAndDelete(req.params.id);
-    res.json({ message: "Produit supprimé avec succès" });
+    res.json({ message: 'Produit supprimé' });
   } catch (err) {
-    res.status(500).json({ message: "Erreur serveur", error: err.message });
+    console.error('Erreur deleteProduct:', err);
+    res.status(500).json({ message: 'Erreur serveur', error: err.message });
   }
 };

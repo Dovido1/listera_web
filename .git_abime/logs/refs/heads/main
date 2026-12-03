@@ -1,0 +1,9 @@
+0000000000000000000000000000000000000000 250ea6b642b39b343769bff30af6edae52c251fd Dovido1 <tedongmoarielledovido@gmail.com> 1764964502 +0100	commit (initial): Initial setup - Backend fonctionnel
+250ea6b642b39b343769bff30af6edae52c251fd bf70d6685f7386c766d85183748313f04a5b8758 Dovido1 <tedongmoarielledovido@gmail.com> 1775225371 +0100	commit: Listera Web App - version complete
+bf70d6685f7386c766d85183748313f04a5b8758 bf70d6685f7386c766d85183748313f04a5b8758 Dovido1 <tedongmoarielledovido@gmail.com> 1775225642 +0100	Branch: renamed refs/heads/master to refs/heads/main
+bf70d6685f7386c766d85183748313f04a5b8758 92f64001366043abd93cc179c9cb893fa107ba18 Dovido1 <tedongmoarielledovido@gmail.com> 1775235358 +0100	commit: Add vercel.json
+92f64001366043abd93cc179c9cb893fa107ba18 01f8e4f2083e01d100f965f1a377665152da2256 Dovido1 <tedongmoarielledovido@gmail.com> 1775238014 +0100	commit: Fix ESLint warnings for Vercel build
+01f8e4f2083e01d100f965f1a377665152da2256 55f36da356a8d825fa45f300ed0f8e412e48cf0f Dovido1 <tedongmoarielledovido@gmail.com> 1775240415 +0100	commit: Fix ESLint errors
+55f36da356a8d825fa45f300ed0f8e412e48cf0f 695920e08637a62010704c25c22454b3e150be0f Dovido1 <tedongmoarielledovido@gmail.com> 1775255783 +0100	commit: Add backend vercel config
+695920e08637a62010704c25c22454b3e150be0f ec6a439461d8931b836206d86c5f57bbddf41d83 Dovido1 <tedongmoarielledovido@gmail.com> 1795695644 +0100	commit: Add test image for eBay
+ec6a439461d8931b836206d86c5f57bbddf41d83 e889ee88b8800a3d0ca968f1ec1851c3a1d3fd1e Dovido1 <tedongmoarielledovido@gmail.com> 1796253405 +0100	commit: Integration eBay (Sandbox), stock et suppression ; retrait de .env et node_modules du suivi

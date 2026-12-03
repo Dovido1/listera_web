@@ -38,9 +38,9 @@ export const register = async (req, res) => {
       { expiresIn: "1h" }
     );
     // Envoi email de bienvenue
-try {
-  await sendWelcomeEmail(newUser.email, newUser.name);
-} catch (emailError) {
+    try {
+      await sendWelcomeEmail(newUser.email, newUser.name);
+    } catch (emailError) {
   console.error('Erreur envoi email:', emailError);
 }
 

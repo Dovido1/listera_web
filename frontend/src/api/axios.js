@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Instance Axios centralisée — toutes les requêtes passent par ici
 const api = axios.create({
-  baseURL: 'http://localhost:5000',
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000',
   headers: {
     'Content-Type': 'application/json',
   },

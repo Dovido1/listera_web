@@ -26,16 +26,17 @@ function Listings() {
   }, []);
 
   const fetchListings = async () => {
-    try {
-      const response = await api.get('/api/listings');
-      const data = response.data?.listings || response.data || [];
-      setListings(data);
-    } catch (error) {
-      console.error('Erreur chargement annonces:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    const response = await api.get('/api/products');
+    const data = response.data?.products || response.data || [];
+    // Filtre seulement les produits publiés sur une marketplace
+    setListings(data.filter((p) => p.marketplace));
+  } catch (error) {
+    console.error('Erreur chargement annonces:', error);
+  } finally {
+    setLoading(false);
+  }
+};
 
   const fetchProducts = async () => {
     try {

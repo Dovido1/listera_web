@@ -22,7 +22,5 @@ const userSchema = new mongoose.Schema({
   }
 }, { timestamps: true });
 
-// ⚠️ Ici, on force le nom de la collection "user"
-const User = mongoose.model('User', userSchema, 'user');
-
-export default User;
+//  Ici, on force le nom de la collection "user
+export default mongoose.models.User || mongoose.model('User', userSchema);

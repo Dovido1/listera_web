@@ -52,7 +52,7 @@ function Register() {
     <div>
       {/* Titre */}
       <h2 className="text-3xl font-bold text-[#0A0F0E] mb-2">
-        Créer un compte 🚀
+        Créer un compte 
       </h2>
       <p className="text-[#5A7270] mb-8">
         Rejoignez Listera et gérez vos marketplaces
@@ -79,7 +79,7 @@ function Register() {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="Arielle Dupont"
+            placeholder="Ange Lekam"
             required
             className="w-full px-4 py-3 rounded-xl border border-[#E2EEEC] 
               bg-white text-[#0A0F0E] placeholder-[#94B0AE]

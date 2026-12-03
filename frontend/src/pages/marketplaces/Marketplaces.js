@@ -173,7 +173,7 @@ function Marketplaces() {
                       ? 'bg-[#E8FBF8] text-[#09A88E]'
                       : 'bg-[#FFF7ED] text-[#EA580C]'
                     }`}>
-                    {mp.api ? '✓ API officielle' : '⚡ Web scraping'}
+                    {mp.api ? ' API officielle' : ' Web scraping'}
                   </span>
                 </div>
 

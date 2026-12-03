@@ -30,15 +30,14 @@ function Login() {
     <div>
       {/* Titre */}
       <h2 className="text-3xl font-bold text-[#0A0F0E] mb-2">
-        Bon retour 👋
+        Connexion
       </h2>
       <p className="text-[#5A7270] mb-8">
-        Connectez-vous à votre compte Listera
+        Accédez à votre espace Listera
       </p>
-
       {/* Message d'erreur */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-600 
+        <div className="bg-red-50 borde border-red-200 text-red-600 
           rounded-xl px-4 py-3 mb-6 text-sm">
           {error}
         </div>
